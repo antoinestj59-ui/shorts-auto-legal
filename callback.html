@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Retour OAuth</title>
+<style>body{font-family:system-ui,sans-serif;padding:40px;line-height:1.6;word-break:break-all}</style>
+</head>
+<body>
+<h1>Autorisation reçue</h1>
+<div id="out">Lecture…</div>
+<script>
+var p = new URLSearchParams(location.search);
+var code = p.get('code');
+var err = p.get('error');
+document.getElementById('out').textContent = err ? ('Erreur : ' + err) : (code ? ('Code : ' + code) : 'Aucun code reçu.');
+</script>
+</body>
+</html>
